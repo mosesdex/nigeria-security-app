@@ -1,0 +1,5 @@
+node_modules/
+store.json
+store.contacts.json
+audit.json
+*.contacts.json

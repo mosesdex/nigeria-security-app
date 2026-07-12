@@ -1,0 +1,357 @@
+{
+  "generated_utc": "2026-07-12T12:31:10Z",
+  "catalog_total": 46,
+  "ingestion": {
+    "live_connectors": 7,
+    "adapters_ready": 4,
+    "manual_sources": 35,
+    "live_ok": 6,
+    "needs_credential": 5
+  },
+  "connector_status_counts": {
+    "ok": 6,
+    "needs_credential": 5,
+    "manual": 35
+  },
+  "health_summary": {
+    "live": 43,
+    "ssl_expired": 1,
+    "unknown": 1,
+    "auth_gated": 1
+  },
+  "connectors": [
+    {
+      "mode": "live",
+      "id": "acled-hdx",
+      "status": "ok",
+      "records": 37,
+      "note": "Aggregated to 37 states, data through 2026-07; 19,302 reported fatalities (12mo).",
+      "data_through": "2026-07"
+    },
+    {
+      "mode": "live",
+      "id": "gdelt",
+      "status": "ok",
+      "records": 12,
+      "note": "12 headlines, generated 2026-07-12T11:25:31Z",
+      "generated": "2026-07-12T11:25:31Z"
+    },
+    {
+      "mode": "live",
+      "id": "worldbank",
+      "status": "ok",
+      "records": 2,
+      "note": "Nigeria population 232,679,478 (2024)",
+      "population": 232679478,
+      "year": "2024"
+    },
+    {
+      "mode": "live",
+      "id": "unhcr-odp",
+      "status": "ok",
+      "records": 1,
+      "note": "UNHCR ODP reachable; Nigeria displacement JSON/CSV export available",
+      "http": 200
+    },
+    {
+      "mode": "live",
+      "id": "hdx-ckan",
+      "status": "ok",
+      "records": 62,
+      "note": "62 Nigeria conflict datasets discoverable via CKAN search"
+    },
+    {
+      "mode": "live",
+      "id": "geoboundaries",
+      "status": "ok",
+      "records": 37,
+      "note": "37 ADM1 boundaries ingested for the choropleth"
+    },
+    {
+      "mode": "live",
+      "id": "reliefweb",
+      "status": "needs_credential",
+      "records": 0,
+      "note": "ReliefWeb API v2 requires a free pre-approved appname (since 1 Nov 2025). Set RELIEFWEB_APPNAME to enable.",
+      "env": "RELIEFWEB_APPNAME"
+    },
+    {
+      "mode": "adapter",
+      "id": "acled",
+      "status": "needs_credential",
+      "records": 0,
+      "note": "ACLED API needs a free myACLED key. (The platform uses the key-free HDX mirror instead.) Set ACLED_API_KEY/ACLED_EMAIL to enable.",
+      "env": "ACLED_API_KEY/ACLED_EMAIL"
+    },
+    {
+      "mode": "adapter",
+      "id": "ucdp",
+      "status": "needs_credential",
+      "records": 0,
+      "note": "UCDP GED API now needs a free emailed access token (x-ucdp-access-token). Set UCDP_TOKEN to enable.",
+      "env": "UCDP_TOKEN"
+    },
+    {
+      "mode": "adapter",
+      "id": "iom-dtm",
+      "status": "needs_credential",
+      "records": 0,
+      "note": "IOM DTM API needs a free subscription key. (Key-free figures via the DTM-on-HDX mirror.) Set DTM_SUBSCRIPTION_KEY to enable.",
+      "env": "DTM_SUBSCRIPTION_KEY"
+    },
+    {
+      "mode": "adapter",
+      "id": "nasa-firms",
+      "status": "needs_credential",
+      "records": 0,
+      "note": "NASA FIRMS needs a free MAP_KEY for the fire/thermal REST API. Set FIRMS_MAP_KEY to enable.",
+      "env": "FIRMS_MAP_KEY"
+    },
+    {
+      "mode": "manual",
+      "id": "gtd",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nigeriawatch",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "cfr-nst",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "acaps",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "reach",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "wfp-hungermap",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nbs-elibrary",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nbs-nada",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nbs-odp",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "police-affairs",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nema",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "gadm",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "worldpop",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "grid3",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "copernicus",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "sbm",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "humangle",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "nextier",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "pind-p4p",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "gti",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "hrw",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "amnesty",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "freedomhouse",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "civicus",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "gcr2p",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "imb",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "imo-gisis",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "wb-microdata",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "dhs",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "afrobarometer",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "ocha-cod",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "iom-dtm-hdx",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "hdx-hapi",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "fewsnet",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    },
+    {
+      "mode": "manual",
+      "id": "cpj",
+      "status": "manual",
+      "records": 0,
+      "note": "Download/dashboard source \u2014 reviewed manually, not auto-ingested."
+    }
+  ],
+  "method": "Open connectors fetch live; credential-gated sources ship ready adapters that activate on env vars; manual sources are reviewed by hand. Health = live URL probe. No authentication, paywall, or access control is bypassed anywhere in this pipeline."
+}

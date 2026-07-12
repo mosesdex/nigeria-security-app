@@ -1,0 +1,10 @@
+{
+  "name": "nigeria-security-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nigeria Security — the app. Dashboard, community reporting, mobile PWA, and the backend that powers them. Built on open data (ACLED/GDELT).",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.19.2" },
+  "engines": { "node": ">=18" }
+}

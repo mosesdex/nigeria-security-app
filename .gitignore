@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+store.json
+audit.json
+store.contacts.json
+sms-service/subscriptions.json
+sms-service/outbox.json
+data-pipeline/rawdata/
+*.xlsx
+.DS_Store

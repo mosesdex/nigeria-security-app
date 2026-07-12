@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transparency — Nigeria Security Platform</title>
+<meta name="description" content="Live provenance ledger and source-health board: exactly where every number comes from, which sources are up right now, and what the platform cannot see.">
+<style>
+:root{
+  --surface-1:#fcfcfb;--page:#f9f9f7;--ink-1:#0b0b0b;--ink-2:#52514e;--muted:#898781;
+  --grid:#e1e0d9;--border:rgba(11,11,11,.10);
+  --nw:#2a78d6;--ne:#1baf7a;--nc:#eda100;--se:#008300;--ss:#4a3aa7;--sw:#e34948;
+  --good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;
+  --shadow:0 1px 3px rgba(11,11,11,.06),0 6px 20px rgba(11,11,11,.05);
+}
+[data-theme="dark"]{
+  --surface-1:#1a1a19;--page:#0d0d0d;--ink-1:#fff;--ink-2:#c3c2b7;--muted:#898781;
+  --grid:#2c2c2a;--border:rgba(255,255,255,.10);
+  --nw:#3987e5;--ne:#199e70;--nc:#c98500;--se:#008300;--ss:#9085e9;--sw:#e66767;--good:#0ca30c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink-1);line-height:1.55;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--nw);text-decoration:none}
+header{border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(10px);position:sticky;top:0;z-index:30}
+.hin{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-weight:700;display:flex;align-items:center;gap:9px;font-size:15px}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--good)}
+.hin .sp{margin-left:auto}
+.hin a{color:var(--ink-2);font-size:13.5px;padding:6px 10px;border-radius:8px}
+.hin a:hover{background:var(--grid);color:var(--ink-1)}
+#theme{cursor:pointer;border:1px solid var(--border);background:var(--surface-1);color:var(--ink-1);border-radius:8px;padding:6px 11px;font-size:13px;font-family:inherit}
+.hero{padding:40px 0 12px}
+.crumb{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.12}
+.hero p{color:var(--ink-2);max-width:760px;margin-top:14px}
+.gen{font-size:12.5px;color:var(--muted);margin-top:10px}
+h2{font-size:20px;letter-spacing:-.01em;margin:34px 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;padding:15px 17px;box-shadow:var(--shadow)}
+.kpi b{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{font-size:12px;color:var(--ink-2);display:block;margin-top:3px}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:15px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.d-live{background:var(--good)}.d-auth{background:var(--warning)}.d-ssl{background:var(--serious)}.d-down{background:var(--critical)}.d-unk{background:var(--muted)}.d-degr{background:var(--nc)}
+.hrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--grid);font-size:13.5px}
+.hrow:last-child{border-bottom:none}
+.hrow .nm{font-weight:600}
+.hrow .cat{font-size:11.5px;color:var(--muted)}
+.hrow .st{font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.hrow .ms{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
+.lineage{display:grid;grid-template-columns:1fr;gap:10px}
+.lin{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--grid);font-size:13.5px}
+.lin:last-child{border-bottom:none}
+.lin .num{font-weight:700;font-size:16px}
+.lin .num small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.lin .prov{color:var(--ink-2)}
+.lin .prov code{background:var(--page);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12px}
+.ing{display:grid;gap:8px}
+.ic{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:11px;font-size:13.5px}
+.mode{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.mode.live{background:var(--good);color:#fff}
+.mode.adapter{background:var(--warning);color:#111}
+.mode.manual{background:var(--grid);color:var(--ink-1)}
+.ic .note{color:var(--ink-2);font-size:12.5px}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.badge.ok{color:var(--good);background:color-mix(in srgb,var(--good) 11%,transparent)}
+.badge.cred{color:#111;background:color-mix(in srgb,var(--warning) 22%,transparent)}
+.badge.fail{color:var(--critical);background:color-mix(in srgb,var(--critical) 10%,transparent)}
+.note-box{border-left:3px solid var(--nw);background:var(--surface-1);border:1px solid var(--border);border-left-width:3px;border-radius:0 12px 12px 0;padding:14px 18px;font-size:13.5px;color:var(--ink-2);box-shadow:var(--shadow);margin:14px 0}
+ul.lim{padding-left:20px} ul.lim li{margin-bottom:8px;color:var(--ink-2)} ul.lim li b{color:var(--ink-1)}
+footer{margin-top:40px;padding:26px 0 56px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px}
+footer a{color:var(--ink-2)}
+.raw{font-size:12.5px}.raw a{font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap hin">
+  <a href="/" class="brand" style="text-decoration:none;color:inherit"><span class="dot"></span>Nigeria Security</a>
+  <span class="sp"></span>
+  <a href="/">Dashboard</a>
+  <a href="/community/">Report</a>
+  <a href="/mobile-pwa/">Mobile</a>
+  <a href="/data-status/" style="color:var(--ink-1)">Data status</a>
+  <button id="theme">◐</button>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="crumb">Data status</div>
+    <h1>Data status &amp; provenance</h1>
+    <p>Live operational view of the data behind this app: which sources are up right now, exactly what the pipeline last ingested, where every headline number comes from, and what the data cannot see. Rendered from machine-readable files, not hand-written copy.</p>
+    <div class="gen" id="gen">Loading provenance ledger…</div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="panel">
+    <h2>Data lineage — headline numbers → their source</h2>
+    <div class="sub">Every figure on the dashboard traces to a named open dataset. No number is synthesised.</div>
+    <div class="lineage" id="lineage"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Ingestion ledger</h2>
+    <div class="sub">What actually ran the last time the pipeline executed. <span class="mode live" style="padding:2px 7px">Live</span> = fetched with no key · <span class="mode adapter" style="padding:2px 7px">Adapter</span> = ready, awaiting a free credential · <span class="mode manual" style="padding:2px 7px">Manual</span> = download/dashboard, reviewed by hand.</div>
+    <div class="ing" id="ledger"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Live source health — all 46</h2>
+    <div class="sub">A reachability probe of every catalogued URL, run at the timestamp above. Reported exactly as observed.</div>
+    <div class="legend">
+      <span><span class="dot d-live"></span>Live</span>
+      <span><span class="dot d-auth"></span>Auth-gated / bot-blocked</span>
+      <span><span class="dot d-ssl"></span>SSL expired</span>
+      <span><span class="dot d-degr"></span>Degraded</span>
+      <span><span class="dot d-down"></span>Down</span>
+      <span><span class="dot d-unk"></span>Unknown</span>
+    </div>
+    <div id="health"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What the platform cannot see</h2>
+    <div class="sub">Honesty about blind spots is part of transparency.</div>
+    <ul class="lim">
+      <li><b>Reported ≠ actual.</b> Every count is of <b>reported</b> events and is a lower bound. Rural violence — especially in the North-West and North-East — is systematically under-reported; survivors of kidnapping often never self-report.</li>
+      <li><b>Methodology divergence.</b> ACLED, NHRC, SBM and UCDP count differently (e.g. SBM includes armed-group members killed by the military). Treat figures as ranges, not precise tallies.</li>
+      <li><b>The live news feed is unverified.</b> GDELT headlines are an early-warning signal, shown as such, never as confirmed fact until corroborated.</li>
+      <li><b>Two zones are thin.</b> Public conflict data is strongest for the northern zones and South-East; the South-South (oil/maritime) and South-West need supplementary sources (IMB piracy, PIND) that are not yet auto-ingested.</li>
+      <li><b>Some sources are frozen or broken.</b> The Global Terrorism Database ends at 2020; the CFR Nigeria Security Tracker stopped in 2023; the Ministry of Police Affairs site has an expired TLS certificate. All are flagged, not silently counted.</li>
+    </ul>
+  </section>
+
+  <section class="panel raw">
+    <h2>Inspect the raw ledger</h2>
+    <div class="sub">Nothing here is generated on the fly — these are the exact files this page reads.</div>
+    <p>· <a href="../data/ingestion-status.json">ingestion-status.json</a> — connector run + provenance<br>
+       · <a href="../data/source-health.json">source-health.json</a> — live reachability probe<br>
+       · <a href="../data/sources-catalog.json">sources-catalog.json</a> — the 46-source catalog<br>
+       · <code>data-pipeline/</code> — the connector &amp; health-check code that generates them</p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--ink-2)">Method.</b> Open connectors fetch live with no key; credential-gated sources ship ready adapters that activate on environment variables; manual sources are reviewed by hand. Source health is a live URL probe. No authentication, paywall, or access control is bypassed anywhere in this pipeline.</p>
+</div></footer>
+
+<script>
+const cssv=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const DOTCLASS={live:'d-live',auth_gated:'d-auth',ssl_expired:'d-ssl',degraded:'d-degr',down:'d-down',unknown:'d-unk'};
+const STLABEL={live:'Live',auth_gated:'Auth-gated',ssl_expired:'SSL expired',degraded:'Degraded',down:'Down',unknown:'Unknown'};
+
+Promise.all([
+  fetch('../data/ingestion-status.json').then(r=>r.json()),
+  fetch('../data/source-health.json').then(r=>r.json()),
+  fetch('../data/latest.json').then(r=>r.json()),
+  fetch('../data/sources-catalog.json').then(r=>r.json()),
+]).then(([ing,health,latest,cat])=>{
+  const F=n=>n==null?'—':n.toLocaleString('en-US');
+  document.getElementById('gen').innerHTML=
+    `Ledger generated <b>${new Date(ing.generated_utc).toLocaleString('en-US')}</b> · health probe ${new Date(health.generated_utc).toLocaleString('en-US')}`;
+
+  // KPIs
+  const k=[
+    [cat.sources.length,'sources catalogued'],
+    [ing.ingestion.live_ok+' / '+ing.ingestion.live_connectors,'live connectors returning data'],
+    [ing.ingestion.adapters_ready,'adapters ready (free key)'],
+    [ing.ingestion.manual_sources,'manual sources'],
+    [(health.summary.live||0),'sources up right now'],
+  ];
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+
+  // Lineage
+  const lin=[
+    [F(latest.national.last12_fatalities),'reported fatalities (12mo)','ACLED “Nigeria: Conflict Events” via HDX → <code>ingest.py</code> → <code>latest.json</code>'],
+    [F(latest.national.last12_events),'security events (12mo)','ACLED via HDX, aggregated by state/LGA/month'],
+    ['37 / 679','states / active LGAs','ACLED admin-1/2 codes joined to <code>geoBoundaries</code> ADM1'],
+    [ (ing.connectors.find(c=>c.id==='gdelt')||{}).records ?? '—','live news headlines','GDELT DOC 2.0 → <code>fetch_gdelt.py</code> → <code>news.json</code> (unverified signal)'],
+    [ (ing.connectors.find(c=>c.id==='worldbank')||{}).population ? F(ing.connectors.find(c=>c.id==='worldbank').population):'—','population denominator','World Bank Open Data API (live, no key)'],
+    [ (ing.connectors.find(c=>c.id==='hdx-ckan')||{}).records ?? '—','discoverable Nigeria datasets','HDX CKAN search API (live, no key)'],
+  ];
+  document.getElementById('lineage').innerHTML=lin.map(x=>
+    `<div class="lin"><div class="num">${x[0]}<small>${x[1]}</small></div><div class="prov">${x[2]}</div></div>`).join('');
+
+  // Ledger
+  const catName={}; cat.sources.forEach(s=>catName[s.id]=s.name);
+  const order={ok:0,needs_credential:1,manual:2,failed:0};
+  const rows=ing.connectors.slice().sort((a,b)=>(a.mode>b.mode?1:a.mode<b.mode?-1:0)||((order[a.status]??9)-(order[b.status]??9)));
+  document.getElementById('ledger').innerHTML=rows.map(c=>{
+    let badge = c.status==='ok'?'<span class="badge ok">ingested</span>'
+      : c.status==='needs_credential'?'<span class="badge cred">needs free key</span>'
+      : c.status==='failed'?'<span class="badge fail">failed</span>':'<span class="badge">manual</span>';
+    return `<div class="ic"><span class="mode ${c.mode}">${c.mode}</span>
+      <span><b>${catName[c.id]||c.id}</b><br><span class="note">${c.note||''}</span></span>${badge}</div>`;
+  }).join('');
+
+  // Health
+  const hs=health.results.slice().sort((a,b)=>{
+    const rank={live:0,degraded:1,auth_gated:2,ssl_expired:3,down:4,unknown:5};
+    return (rank[a.state]-rank[b.state])||a.name.localeCompare(b.name);
+  });
+  document.getElementById('health').innerHTML=hs.map(r=>
+    `<div class="hrow">
+       <span><span class="dot ${DOTCLASS[r.state]||'d-unk'}"></span><span class="nm">${r.name}</span> <span class="cat">· ${r.category}</span></span>
+       <span class="st">${STLABEL[r.state]||r.state}${r.http_status?' · HTTP '+r.http_status:''}</span>
+       <span class="ms">${r.elapsed_s!=null?r.elapsed_s+'s':''}</span>
+     </div>`).join('');
+}).catch(e=>{document.getElementById('gen').textContent='Could not load ledger: '+e.message;});
+
+(function(){let t=null;try{t=localStorage.getItem('theme')}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);})();
+document.getElementById('theme').addEventListener('click',()=>{
+  const c=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',c);try{localStorage.setItem('theme',c)}catch(e){}});
+</script>
+</body>
+</html>

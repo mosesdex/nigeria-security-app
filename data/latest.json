@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-07-12T11:06:38Z",
+  "data_through": "2026-07",
+  "national": {
+    "last12_events": 10503,
+    "last12_fatalities": 19302,
+    "last24_events": 19163,
+    "last24_fatalities": 35072
+  },
+  "top_states_12mo": [
+    {
+      "state": "Borno",
+      "zone": "North East",
+      "fatalities": 5883,
+      "events": 1266
+    },
+    {
+      "state": "Zamfara",
+      "zone": "North West",
+      "fatalities": 2427,
+      "events": 1235
+    },
+    {
+      "state": "Katsina",
+      "zone": "North West",
+      "fatalities": 1951,
+      "events": 1276
+    },
+    {
+      "state": "Sokoto",
+      "zone": "North West",
+      "fatalities": 1367,
+      "events": 938
+    },
+    {
+      "state": "Niger",
+      "zone": "North Central",
+      "fatalities": 1097,
+      "events": 475
+    },
+    {
+      "state": "Plateau",
+      "zone": "North Central",
+      "fatalities": 1048,
+      "events": 545
+    },
+    {
+      "state": "Benue",
+      "zone": "North Central",
+      "fatalities": 859,
+      "events": 577
+    },
+    {
+      "state": "Kaduna",
+      "zone": "North West",
+      "fatalities": 751,
+      "events": 634
+    },
+    {
+      "state": "Kebbi",
+      "zone": "North West",
+      "fatalities": 622,
+      "events": 251
+    },
+    {
+      "state": "Kwara",
+      "zone": "North Central",
+      "fatalities": 550,
+      "events": 428
+    }
+  ],
+  "zones_12mo": {
+    "North West": {
+      "events": 4518,
+      "fatalities": 7271,
+      "states": 7
+    },
+    "North East": {
+      "events": 1892,
+      "fatalities": 6989,
+      "states": 6
+    },
+    "North Central": {
+      "events": 2739,
+      "fatalities": 4139,
+      "states": 7
+    },
+    "South West": {
+      "events": 622,
+      "fatalities": 307,
+      "states": 6
+    },
+    "South East": {
+      "events": 281,
+      "fatalities": 303,
+      "states": 5
+    },
+    "South South": {
+      "events": 451,
+      "fatalities": 293,
+      "states": 6
+    }
+  },
+  "record_count": [
+    37,
+    679
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "generated_utc": "2026-07-12T11:25:31Z",
+  "source": "GDELT DOC 2.0 (open, no auth) \u2014 unverified signal layer",
+  "count": 12,
+  "articles": [
+    {
+      "title": "Comment Boko Haram a d\u00e9tourn\u00e9 lintelligence artificielle pour renforcer ses explosifs au Nigeria",
+      "url": "https://lanouvelletribune.info/2026/07/comment-boko-haram-a-detourne-lintelligence-artificielle-pour-renforcer-ses-explosifs-au-nigeria/",
+      "domain": "lanouvelletribune.info",
+      "language": "French",
+      "date": "2026-07-12T10:30:00Z",
+      "states": []
+    },
+    {
+      "title": "BREAKING : Scores feared dead as suspected herdsmen launch fresh attacks in Benue",
+      "url": "https://dailypost.ng/2026/07/12/scores-feared-dead-as-suspected-herdsmen-launch-fresh-attacks-in-benue/",
+      "domain": "dailypost.ng",
+      "language": "English",
+      "date": "2026-07-12T10:00:00Z",
+      "states": [
+        "Benue"
+      ]
+    },
+    {
+      "title": "Army : How We Rescued 44 Abducted Pupils , Teachers \u2013 THISDAYLIVE",
+      "url": "https://www.thisdaylive.com/2026/07/12/army-how-we-rescued-44-abducted-pupils-teachers/",
+      "domain": "thisdaylive.com",
+      "language": "English",
+      "date": "2026-07-12T07:00:00Z",
+      "states": []
+    },
+    {
+      "title": "Terrorists kidnap corpse , demand huge ransom - Blueprint Newspapers Limited",
+      "url": "https://blueprint.ng/terrorists-kidnap-corpse-demand-huge-ransom/",
+      "domain": "blueprint.ng",
+      "language": "English",
+      "date": "2026-07-12T06:00:00Z",
+      "states": []
+    },
+    {
+      "title": "Nigerian troops kill over 300  terrorist in Zamfara state",
+      "url": "http://www.nigeriasun.com/news/279182001/nigerian-troops-kill-over-300-terrorists-in-zamfara-state",
+      "domain": "nigeriasun.com",
+      "language": "English",
+      "date": "2026-07-12T05:30:00Z",
+      "states": [
+        "Zamfara"
+      ]
+    },
+    {
+      "title": "Did Clinton Delay Terror Designation For A  Donation  ?",
+      "url": "https://libertynewsnow.com/clinton-delay-terror-designation-donation/article1177",
+      "domain": "libertynewsnow.com",
+      "language": "English",
+      "date": "2026-07-12T02:30:00Z",
+      "states": []
+    },
+    {
+      "title": "Anambra Security Brutality : Allegations of Extrajudicial Kil",
+      "url": "https://punchng.com/inside-growing-allegations-of-brutality-extrajudicial-killings-by-anambra-security-operatives/",
+      "domain": "punchng.com",
+      "language": "English",
+      "date": "2026-07-12T01:15:00Z",
+      "states": [
+        "Anambra"
+      ]
+    },
+    {
+      "title": "Oyo Abduction : Parents Eager to Reunite with Rescued Childre",
+      "url": "https://punchng.com/oyo-abduction-we-are-eager-to-reunite-with-our-children-parents/",
+      "domain": "punchng.com",
+      "language": "English",
+      "date": "2026-07-12T01:15:00Z",
+      "states": [
+        "Oyo"
+      ]
+    },
+    {
+      "title": "Oyo Abduction : Politics , 2027 Elections , and Rescue Controve",
+      "url": "https://punchng.com/oyo-abduction-when-tragedy-met-politics/",
+      "domain": "punchng.com",
+      "language": "English",
+      "date": "2026-07-12T01:15:00Z",
+      "states": [
+        "Oyo"
+      ]
+    },
+    {
+      "title": "Nijeryada ter\u00f6r \u00f6rg\u00fct\u00fc Boko Harama havadan darbe vuruldu",
+      "url": "https://www.ensonhaber.com/nijeryada-teror-orgutu-boko-harama-havadan-darbe-vuruldu-h1549275",
+      "domain": "ensonhaber.com",
+      "language": "Turkish",
+      "date": "2026-07-11T22:45:00Z",
+      "states": []
+    },
+    {
+      "title": "Dozens of Boko Haram terrorists killed in Nigerian airstrike",
+      "url": "https://aa.com.tr/en/africa/dozens-of-boko-haram-terrorists-killed-in-nigerian-airstrike/3995296",
+      "domain": "aa.com.tr",
+      "language": "English",
+      "date": "2026-07-11T22:00:00Z",
+      "states": []
+    },
+    {
+      "title": "Iyana Offa - Iwo boundary clash : I shot Segun dead , but it was in self - defence , suspected killer admits",
+      "url": "https://tribuneonlineng.com/iyana-offa-iwo-boundary-clash-i-shot-segun-dead-but-it-was-in-self-defence-suspected-killer-admits/",
+      "domain": "tribuneonlineng.com",
+      "language": "English",
+      "date": "2026-07-11T10:00:00Z",
+      "states": []
+    }
+  ]
+}

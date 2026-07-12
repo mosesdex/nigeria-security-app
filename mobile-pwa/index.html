@@ -1,0 +1,707 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Offline-first security information for Nigerian states and LGAs. An information tool, not an emergency service.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Nigeria Security Alerts</title>
+
+<style>
+  :root{
+    --surface-1:#fcfcfb; --page:#f9f9f7; --ink-1:#0b0b0b; --ink-2:#52514e;
+    --muted:#898781; --border:rgba(11,11,11,.10);
+    --nw:#2a78d6; --ne:#1baf7a; --nc:#eda100; --se:#008300; --ss:#4a3aa7; --sw:#e34948;
+    --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+    --shadow:0 1px 2px rgba(11,11,11,.06), 0 4px 16px rgba(11,11,11,.05);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#fff; --ink-2:#c3c2b7;
+      --muted:#8a8a82; --border:rgba(255,255,255,.10);
+      --nw:#3987e5; --ne:#199e70; --nc:#c98500; --se:#008300; --ss:#9085e9; --sw:#e66767;
+    }
+  }
+  [data-theme="light"]{
+    --surface-1:#fcfcfb; --page:#f9f9f7; --ink-1:#0b0b0b; --ink-2:#52514e;
+    --muted:#898781; --border:rgba(11,11,11,.10);
+    --nw:#2a78d6; --ne:#1baf7a; --nc:#eda100; --se:#008300; --ss:#4a3aa7; --sw:#e34948;
+  }
+  [data-theme="dark"]{
+    --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#fff; --ink-2:#c3c2b7;
+    --muted:#8a8a82; --border:rgba(255,255,255,.10);
+    --nw:#3987e5; --ne:#199e70; --nc:#c98500; --se:#008300; --ss:#9085e9; --sw:#e66767;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--page); color:var(--ink-1);
+    -webkit-font-smoothing:antialiased; line-height:1.45;
+    padding-bottom:calc(64px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit}
+
+  /* ---------- Header ---------- */
+  header.app{
+    position:sticky; top:0; z-index:20;
+    background:var(--surface-1); border-bottom:1px solid var(--border);
+    padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  header.app .logo{width:28px;height:28px;flex:0 0 auto}
+  header.app h1{font-size:16px;margin:0;font-weight:650;letter-spacing:-.01em}
+  header.app .sub{font-size:11px;color:var(--muted);margin:0}
+  header.app .grow{flex:1}
+  .icon-btn{
+    background:transparent;border:1px solid var(--border);color:var(--ink-2);
+    width:38px;height:38px;border-radius:10px;font-size:16px;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .icon-btn:active{transform:scale(.94)}
+
+  /* offline / status ribbon */
+  #netbar{
+    display:none; font-size:12px; text-align:center; padding:6px 12px;
+    background:var(--warning); color:#161616; font-weight:600;
+  }
+  #netbar.show{display:block}
+
+  /* ---------- Layout ---------- */
+  main{max-width:560px;margin:0 auto;padding:14px 14px 24px}
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--surface-1);border:1px solid var(--border);
+    border-radius:var(--radius);padding:14px;margin:0 0 12px;box-shadow:var(--shadow);
+  }
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--muted);margin:0 0 10px;font-weight:650}
+  .row{display:flex;gap:10px}
+  .muted{color:var(--muted)}
+  .ink2{color:var(--ink-2)}
+  .small{font-size:12px}
+  .tiny{font-size:11px}
+  .center{text-align:center}
+
+  /* risk banner */
+  .risk{
+    border-radius:var(--radius);padding:16px;margin:0 0 12px;color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .risk .lvl{font-size:22px;font-weight:750;letter-spacing:-.01em;margin:0}
+  .risk .desc{font-size:13px;opacity:.95;margin:4px 0 0}
+  .risk.good{background:var(--good)}
+  .risk.warning{background:var(--warning);color:#161616}
+  .risk.serious{background:var(--serious)}
+  .risk.critical{background:var(--critical)}
+
+  /* zone chip */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+    padding:4px 10px;border-radius:999px;border:1px solid var(--border);
+    background:var(--page);color:var(--ink-2);
+  }
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+
+  /* stat grid */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--page);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .stat .n{font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1}
+  .stat .l{font-size:11px;color:var(--muted);margin-top:5px}
+
+  /* category bars */
+  .cat{margin:10px 0 0}
+  .cat .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .cat .top b{font-weight:600}
+  .bar{height:8px;border-radius:6px;background:var(--page);overflow:hidden;border:1px solid var(--border)}
+  .bar > i{display:block;height:100%;border-radius:6px}
+
+  /* ranked list */
+  ol.rank{list-style:none;margin:0;padding:0}
+  ol.rank li{
+    display:flex;align-items:center;gap:10px;padding:11px 4px;
+    border-bottom:1px solid var(--border);
+  }
+  ol.rank li:last-child{border-bottom:0}
+  ol.rank .r{width:22px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;flex:0 0 auto}
+  ol.rank .nm{flex:1;min-width:0}
+  ol.rank .nm .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  ol.rank .nm .s{font-size:11px;color:var(--muted)}
+  ol.rank .v{text-align:right;flex:0 0 auto}
+  ol.rank .v .f{font-weight:700;font-variant-numeric:tabular-nums}
+  ol.rank .v .e{font-size:11px;color:var(--muted)}
+
+  /* controls */
+  label.fld{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-weight:600}
+  select,input[type=search]{
+    width:100%;font:inherit;font-size:16px;color:var(--ink-1);
+    background:var(--page);border:1px solid var(--border);border-radius:12px;
+    padding:12px 12px;-webkit-appearance:none;appearance:none;
+  }
+  select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23898781' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    font:inherit;font-size:15px;font-weight:650;padding:13px 16px;border-radius:12px;
+    border:1px solid transparent;background:var(--ink-1);color:var(--page);cursor:pointer;
+  }
+  .btn.sec{background:var(--page);color:var(--ink-1);border-color:var(--border)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.5}
+
+  /* segmented toggle */
+  .seg{display:flex;background:var(--page);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;font:inherit;font-size:13px;font-weight:600;padding:8px;border:0;border-radius:9px;
+    background:transparent;color:var(--ink-2);cursor:pointer;
+  }
+  .seg button[aria-selected=true]{background:var(--surface-1);color:var(--ink-1);box-shadow:var(--shadow)}
+
+  /* alert item */
+  .alert{border:1px solid var(--border);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--surface-1)}
+  .alert .flag{
+    display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:750;
+    letter-spacing:.06em;text-transform:uppercase;color:#161616;background:var(--warning);
+    padding:3px 8px;border-radius:6px;
+  }
+  .alert .ti{font-weight:600;font-size:14px;margin:8px 0 6px;line-height:1.35}
+  .alert .meta{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}
+  .alert a.src{color:var(--nw);text-decoration:none;font-weight:600;font-size:12px}
+
+  /* callout */
+  .callout{border-left:3px solid var(--warning);background:var(--page);
+    border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);margin:0 0 12px}
+  .callout.info{border-left-color:var(--nw)}
+  .callout.danger{border-left-color:var(--critical)}
+
+  /* safety list */
+  .safe-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .safe-item:last-child{border-bottom:0}
+  .safe-item .em{font-size:20px;flex:0 0 auto;width:26px;text-align:center}
+  .safe-item .tel{font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .safe-item .lb{font-size:13px;color:var(--ink-2)}
+
+  .empty{text-align:center;padding:28px 16px;color:var(--muted)}
+  .empty .em{font-size:34px;margin-bottom:8px}
+
+  .src-line{font-size:11px;color:var(--muted);text-align:center;padding:6px 0 2px}
+
+  /* ---------- Bottom tab bar ---------- */
+  nav.tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:var(--surface-1);border-top:1px solid var(--border);
+    display:flex;padding-bottom:env(safe-area-inset-bottom);
+  }
+  nav.tabs button{
+    flex:1;background:transparent;border:0;cursor:pointer;color:var(--muted);
+    padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font:inherit;min-height:60px;
+  }
+  nav.tabs button .ic{width:24px;height:24px}
+  nav.tabs button .tl{font-size:10.5px;font-weight:600}
+  nav.tabs button[aria-current=page]{color:var(--ink-1)}
+  nav.tabs button[aria-current=page] .ic{stroke:var(--critical)}
+
+  .hide{display:none !important}
+</style>
+
+<header class="app">
+  <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
+    <rect width="512" height="512" rx="120" fill="#0d0d0d"/>
+    <path d="M256 74l150 54v128c0 108-70 178-150 208-80-30-150-100-150-208V128z" fill="#1a1a19" stroke="#d03b3b" stroke-width="20"/>
+    <rect x="238" y="168" width="36" height="132" rx="18" fill="#fab219"/>
+    <circle cx="256" cy="352" r="22" fill="#fab219"/>
+  </svg>
+  <div>
+    <h1>Nigeria Security Alerts</h1>
+    <p class="sub" id="data-through">Loading data…</p>
+  </div>
+  <span class="grow"></span>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" title="Toggle theme">◐</button>
+</header>
+<div id="netbar" role="status"></div>
+
+<main>
+  <!-- ============ MY AREA ============ -->
+  <section class="screen active" id="s-area" aria-label="My Area">
+    <div id="area-setup" class="card hide">
+      <h2>Set your area</h2>
+      <p class="small ink2" style="margin-top:0">Choose your state and LGA. This is stored only on this device — the app does not track your location.</p>
+      <label class="fld" for="pick-state">State</label>
+      <select id="pick-state" style="margin-bottom:12px"><option value="">Select a state…</option></select>
+      <label class="fld" for="pick-lga">LGA (optional)</label>
+      <select id="pick-lga" style="margin-bottom:14px"><option value="">All LGAs</option></select>
+      <button class="btn" id="saveArea">Save my area</button>
+    </div>
+    <div id="area-view"></div>
+  </section>
+
+  <!-- ============ ALERTS ============ -->
+  <section class="screen" id="s-alerts" aria-label="Alerts">
+    <div class="callout danger">
+      <b>Unverified signals.</b> These are automatically collected news items, not confirmed by this platform. Treat every item as a rumour until corroborated by trusted local sources or officials.
+    </div>
+    <div class="seg" id="alerts-seg" style="margin-bottom:12px" role="tablist">
+      <button role="tab" aria-selected="true" data-scope="mine">My state</button>
+      <button role="tab" aria-selected="false" data-scope="all">All Nigeria</button>
+    </div>
+    <div id="alerts-list"></div>
+  </section>
+
+  <!-- ============ RANKING ============ -->
+  <section class="screen" id="s-rank" aria-label="Ranking">
+    <input type="search" id="rank-search" placeholder="Search state or LGA…" autocomplete="off" spellcheck="false" style="margin-bottom:12px">
+    <div class="seg" id="rank-seg" style="margin-bottom:12px" role="tablist">
+      <button role="tab" aria-selected="true" data-mode="states">States</button>
+      <button role="tab" aria-selected="false" data-mode="lgas">LGAs</button>
+    </div>
+    <div class="card">
+      <h2 id="rank-title">States by reported fatalities · last 12 months</h2>
+      <ol class="rank" id="rank-list"></ol>
+    </div>
+  </section>
+
+  <!-- ============ SAFETY ============ -->
+  <section class="screen" id="s-safety" aria-label="Safety info">
+    <div class="callout info">
+      <b>This is an information tool — not an emergency service.</b> It cannot dispatch help and does not know or track where you are. In danger, contact local emergency services directly.
+    </div>
+
+    <div class="card">
+      <h2>Emergency numbers (Nigeria)</h2>
+      <div class="safe-item">
+        <div class="em">🚨</div>
+        <div><div class="tel">112</div><div class="lb">National emergency toll-free line (works on all networks).</div></div>
+      </div>
+      <div class="safe-item">
+        <div class="em">👮</div>
+        <div><div class="tel">199</div><div class="lb">Nigeria Police Force emergency line.</div></div>
+      </div>
+      <p class="tiny muted" style="margin:12px 0 0">Numbers are public information and can differ or be unreliable by area. Confirm the correct local number for your LGA in advance, and save more than one.</p>
+    </div>
+
+    <div class="card">
+      <h2>If you feel unsafe</h2>
+      <ul class="small ink2" style="margin:0;padding-left:18px;line-height:1.7">
+        <li>Move calmly toward a populated, well-lit, public place.</li>
+        <li>Tell someone you trust where you are and where you are heading.</li>
+        <li>Keep your phone charged; carry a power bank and some cash.</li>
+        <li>Agree a check-in code with family so they know you are safe.</li>
+        <li>Avoid sharing your live location publicly on social media.</li>
+        <li>Follow instructions from clearly identified security officials.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>How to read the data</h2>
+      <p class="small ink2" style="margin-top:0">All counts are <b>reported</b> figures and should be read as <b>lower bounds</b> — real totals are often higher and some incidents are never recorded. Figures cover the trailing 12 months by state and LGA.</p>
+      <p class="small ink2">The <b>Alerts</b> feed is a separate, <b>unverified</b> signal layer. It exists to give early awareness, not confirmed fact.</p>
+      <p class="tiny muted" style="margin-bottom:0">Data source: ACLED via HDX (open) · GDELT. Privacy: your saved state/LGA and theme live only in this browser; nothing is sent to a server and your location is never accessed.</p>
+    </div>
+
+    <div class="card">
+      <h2>About offline mode</h2>
+      <p class="small ink2" style="margin:0">Once opened on a connection, this app and its latest data are saved to your device and keep working with no signal. Reconnecting refreshes the figures automatically.</p>
+    </div>
+  </section>
+
+  <div class="src-line">ACLED via HDX (open) · GDELT — <span id="src-through">—</span></div>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button data-tab="area" aria-current="page" role="tab">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-10.5A7 7 0 0 1 19 10.5C19 15.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span class="tl">My Area</span>
+  </button>
+  <button data-tab="alerts" role="tab">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    <span class="tl">Alerts</span>
+  </button>
+  <button data-tab="rank" role="tab">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span class="tl">Ranking</span>
+  </button>
+  <button data-tab="safety" role="tab">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span class="tl">Safety</span>
+  </button>
+</nav>
+
+<script>
+'use strict';
+(function(){
+  var VERSION='v1';
+  var DATA_CACHE='nsa-data-'+VERSION;
+  var DATA_BASE='../data/';
+  var LS={state:'nsa.state', lga:'nsa.lga', theme:'nsa.theme'};
+
+  var DB={states:null, lga:null, latest:null, news:null};
+  var els={};
+  function $(id){return document.getElementById(id);}
+  function fmt(n){return (n==null?0:n).toLocaleString('en-US');}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  /* Zone -> css var name */
+  var ZONE={'North West':'nw','North East':'ne','North Central':'nc',
+            'South West':'sw','South East':'se','South South':'ss'};
+  function zoneColor(z){return 'var(--'+(ZONE[z]||'nw')+')';}
+
+  /* ---------- Data loading: cache-first (SWR), offline-safe ---------- */
+  async function loadJSON(name){
+    var url=DATA_BASE+name;
+    var cache=null, cached=null;
+    try{ cache=await caches.open(DATA_CACHE); cached=await cache.match(url); }catch(e){}
+    var netP=fetch(url,{cache:'no-cache'}).then(function(r){
+      if(!r||!r.ok) throw 0;
+      if(cache) cache.put(url, r.clone());
+      return r.clone().json();
+    }).catch(function(){return null;});
+
+    if(cached){ netP.then(function(fresh){ if(fresh) onFreshData(name,fresh); }); return cached.json(); }
+    var net=await netP;
+    if(net) return net;
+    // last resort: try any cache
+    try{ var c2=await caches.match(url); if(c2) return c2.json(); }catch(e){}
+    throw new Error('offline-nocache:'+name);
+  }
+  // If a background refresh brings newer data, refresh the current view quietly.
+  var freshSeen={};
+  function onFreshData(name,data){
+    var key=name+JSON.stringify(data).length;
+    if(freshSeen[name]===key) return; freshSeen[name]=key;
+    if(name==='states.json') DB.states=data;
+    else if(name==='lga.json') DB.lga=data;
+    else if(name==='latest.json') DB.latest=data;
+    else if(name==='news.json') DB.news=data;
+    renderActive();
+  }
+
+  /* ---------- Risk model (state last12 fatalities) ---------- */
+  function risk(f){
+    if(f>=1000) return {cls:'critical',lvl:'Severe',
+      desc:'Very high reported lethal violence over the past year. Exercise extreme caution and follow official guidance.'};
+    if(f>=300) return {cls:'serious',lvl:'High',
+      desc:'Sustained lethal violence reported. Stay alert, avoid known hotspots and travel with care.'};
+    if(f>=50) return {cls:'warning',lvl:'Elevated',
+      desc:'Notable violent activity reported this year. Stay aware of local conditions.'};
+    return {cls:'good',lvl:'Lower',
+      desc:'Comparatively few fatalities reported this year. Remain aware; figures are lower bounds.'};
+  }
+
+  /* ---------- Navigation ---------- */
+  var current='area';
+  function go(tab){
+    current=tab;
+    ['area','alerts','rank','safety'].forEach(function(t){
+      $('s-'+t).classList.toggle('active', t===tab);
+    });
+    document.querySelectorAll('nav.tabs button').forEach(function(b){
+      if(b.dataset.tab===tab) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+    renderActive();
+  }
+  function renderActive(){
+    if(current==='area') renderArea();
+    else if(current==='alerts') renderAlerts();
+    else if(current==='rank') renderRank();
+  }
+
+  /* ---------- MY AREA ---------- */
+  function getSaved(){return {state:localStorage.getItem(LS.state)||'', lga:localStorage.getItem(LS.lga)||''};}
+
+  function fillPickers(){
+    if(!DB.states) return;
+    var sv=getSaved();
+    var ss=$('pick-state');
+    ss.innerHTML='<option value="">Select a state…</option>';
+    DB.states.slice().sort(function(a,b){return a.state.localeCompare(b.state);})
+      .forEach(function(s){
+        var o=document.createElement('option'); o.value=s.state; o.textContent=s.state+' · '+s.zone;
+        if(s.state===sv.state) o.selected=true; ss.appendChild(o);
+      });
+    fillLGAs(ss.value, sv.lga);
+    ss.onchange=function(){fillLGAs(ss.value,'');};
+  }
+  function fillLGAs(state, sel){
+    var ls=$('pick-lga');
+    ls.innerHTML='<option value="">All LGAs</option>';
+    if(!state||!DB.lga) return;
+    DB.lga.filter(function(l){return l.state===state;})
+      .sort(function(a,b){return a.lga.localeCompare(b.lga);})
+      .forEach(function(l){
+        var o=document.createElement('option'); o.value=l.lga; o.textContent=l.lga;
+        if(l.lga===sel) o.selected=true; ls.appendChild(o);
+      });
+  }
+
+  function renderArea(){
+    var setup=$('area-setup'), view=$('area-view');
+    if(!DB.states){ view.innerHTML=loadingCard('Loading your area…'); return; }
+    var sv=getSaved();
+    var st=sv.state ? DB.states.find(function(s){return s.state===sv.state;}) : null;
+
+    if(!st){ // no valid saved state -> show setup
+      setup.classList.remove('hide'); view.innerHTML=''; fillPickers(); return;
+    }
+    setup.classList.add('hide');
+
+    var w=st.windows.last12, c=w.by_category, r=risk(w.fatalities);
+    var lgas=(DB.lga||[]).filter(function(l){return l.state===st.state;})
+      .sort(function(a,b){return b.last12_fatalities-a.last12_fatalities;});
+    var myLga=sv.lga ? lgas.find(function(l){return l.lga===sv.lga;}) : null;
+
+    var catMax=Math.max(c.political_violence.fatalities,c.civilian_targeting.fatalities,c.demonstrations.fatalities,1);
+    function catBar(label,obj,color){
+      var pct=Math.round(obj.fatalities/catMax*100);
+      return '<div class="cat"><div class="top"><b>'+label+'</b>'+
+        '<span class="muted">'+fmt(obj.fatalities)+' fatalities · '+fmt(obj.events)+' events</span></div>'+
+        '<div class="bar"><i style="width:'+Math.max(pct,2)+'%;background:'+color+'"></i></div></div>';
+    }
+
+    var html='';
+    html+='<div class="risk '+r.cls+'"><p class="lvl">'+r.lvl+' risk</p>'+
+      '<p class="desc">'+esc(r.desc)+'</p></div>';
+
+    html+='<div class="card">'+
+      '<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">'+
+        '<div><div style="font-size:20px;font-weight:750;letter-spacing:-.02em">'+esc(st.state)+'</div>'+
+        (myLga?'<div class="small muted">focus: '+esc(myLga.lga)+' LGA</div>':'<div class="small muted">all LGAs</div>')+'</div>'+
+        '<span class="chip"><span class="dot" style="background:'+zoneColor(st.zone)+'"></span>'+esc(st.zone)+'</span>'+
+      '</div>'+
+      '<div class="stats">'+
+        '<div class="stat"><div class="n">'+fmt(w.fatalities)+'</div><div class="l">Reported fatalities · 12 mo</div></div>'+
+        '<div class="stat"><div class="n">'+fmt(w.events)+'</div><div class="l">Reported events · 12 mo</div></div>'+
+      '</div>'+
+      '<p class="tiny muted" style="margin:10px 0 0">Reported figures are lower bounds. State fatalities last 24 mo: '+fmt(st.windows.last24.fatalities)+'.</p>'+
+    '</div>';
+
+    if(myLga){
+      html+='<div class="card"><h2>'+esc(myLga.lga)+' LGA · last 12 months</h2>'+
+        '<div class="stats">'+
+          '<div class="stat"><div class="n">'+fmt(myLga.last12_fatalities)+'</div><div class="l">Reported fatalities</div></div>'+
+          '<div class="stat"><div class="n">'+fmt(myLga.last12_events)+'</div><div class="l">Reported events</div></div>'+
+        '</div></div>';
+    }
+
+    html+='<div class="card"><h2>What is driving it · fatalities by type</h2>'+
+      catBar('Political violence',c.political_violence,'var(--critical)')+
+      catBar('Civilian targeting',c.civilian_targeting,'var(--serious)')+
+      catBar('Demonstrations',c.demonstrations,'var(--nc)')+
+    '</div>';
+
+    if(lgas.length){
+      html+='<div class="card"><h2>Hardest-hit LGAs in '+esc(st.state)+'</h2><ol class="rank">';
+      lgas.slice(0,6).forEach(function(l,i){
+        var me=(myLga&&l.lga===myLga.lga);
+        html+='<li>'+
+          '<span class="r">'+(i+1)+'</span>'+
+          '<div class="nm"><div class="t">'+esc(l.lga)+(me?' ·':'')+'</div><div class="s">'+fmt(l.last12_events)+' events</div></div>'+
+          '<div class="v"><div class="f">'+fmt(l.last12_fatalities)+'</div><div class="e">fatalities</div></div>'+
+        '</li>';
+      });
+      html+='</ol></div>';
+    }
+
+    html+='<button class="btn sec" id="changeArea">Change my state / LGA</button>';
+    html+='<p class="src-line" style="margin-top:12px">Your area is stored only on this device.</p>';
+    view.innerHTML=html;
+    $('changeArea').onclick=function(){
+      setup.classList.remove('hide'); view.innerHTML=''; fillPickers();
+      setup.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  }
+
+  /* ---------- ALERTS ---------- */
+  var alertScope='mine';
+  function renderAlerts(){
+    var box=$('alerts-list');
+    if(!DB.news){ box.innerHTML=loadingCard('Loading alerts…'); return; }
+    var sv=getSaved();
+    var arts=(DB.news.articles||[]).slice();
+    // scope filter
+    if(alertScope==='mine' && sv.state){
+      arts=arts.filter(function(a){return (a.states||[]).indexOf(sv.state)>=0;});
+    }
+    // newest first
+    arts.sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+
+    // disable "My state" scope label context
+    document.querySelectorAll('#alerts-seg button').forEach(function(b){
+      b.setAttribute('aria-selected', b.dataset.scope===alertScope?'true':'false');
+    });
+
+    if(!arts.length){
+      var msg = (alertScope==='mine')
+        ? (sv.state? 'No recent signals tagged to '+esc(sv.state)+'. That is not an all-clear — coverage is thin. Try “All Nigeria”.'
+                   : 'Set your state in “My Area” to filter alerts, or switch to “All Nigeria”.')
+        : 'No signals available right now. The feed is intentionally sparse and updates when connected.';
+      box.innerHTML='<div class="empty"><div class="em">🕊️</div><div class="small">'+msg+'</div></div>';
+      return;
+    }
+
+    var html='<p class="tiny muted" style="margin:0 0 10px">Showing '+arts.length+' unverified signal'+(arts.length>1?'s':'')+
+      (alertScope==='mine'&&sv.state?(' for '+esc(sv.state)):' across Nigeria')+'. Source: '+esc(DB.news.source||'GDELT')+'.</p>';
+    arts.forEach(function(a){
+      var d=a.date?new Date(a.date):null;
+      var when=d&&!isNaN(d)? d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : '';
+      html+='<div class="alert">'+
+        '<span class="flag">⚠ Unverified signal</span>'+
+        '<div class="ti">'+esc(a.title)+'</div>'+
+        '<div class="meta">'+
+          (when?'<span>'+when+'</span>':'')+
+          (a.domain?'<span>'+esc(a.domain)+'</span>':'')+
+          (a.language?'<span>'+esc(a.language)+'</span>':'')+
+          ((a.states&&a.states.length)?'<span>📍 '+esc(a.states.join(', '))+'</span>':'')+
+        '</div>'+
+        (a.url?'<div style="margin-top:8px"><a class="src" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">Open source ↗</a></div>':'')+
+      '</div>';
+    });
+    box.innerHTML=html;
+  }
+
+  /* ---------- RANKING ---------- */
+  var rankMode='states', rankQuery='';
+  function renderRank(){
+    var list=$('rank-list'), title=$('rank-title');
+    document.querySelectorAll('#rank-seg button').forEach(function(b){
+      b.setAttribute('aria-selected', b.dataset.mode===rankMode?'true':'false');
+    });
+    var q=rankQuery.trim().toLowerCase();
+    var rows='';
+    if(rankMode==='states'){
+      title.textContent='States by reported fatalities · last 12 months';
+      if(!DB.states){ list.innerHTML=''; return; }
+      var arr=DB.states.slice().sort(function(a,b){return b.windows.last12.fatalities-a.windows.last12.fatalities;});
+      if(q) arr=arr.filter(function(s){return s.state.toLowerCase().indexOf(q)>=0 || (s.zone||'').toLowerCase().indexOf(q)>=0;});
+      arr.forEach(function(s,i){
+        rows+='<li>'+
+          '<span class="r">'+(i+1)+'</span>'+
+          '<span class="dot" style="background:'+zoneColor(s.zone)+'"></span>'+
+          '<div class="nm"><div class="t">'+esc(s.state)+'</div><div class="s">'+esc(s.zone)+' · '+fmt(s.windows.last12.events)+' events</div></div>'+
+          '<div class="v"><div class="f">'+fmt(s.windows.last12.fatalities)+'</div><div class="e">fatalities</div></div>'+
+        '</li>';
+      });
+    } else {
+      title.textContent='LGAs by reported fatalities · last 12 months';
+      if(!DB.lga){ list.innerHTML=''; return; }
+      var la=DB.lga.slice().sort(function(a,b){return b.last12_fatalities-a.last12_fatalities;});
+      if(q) la=la.filter(function(l){return l.lga.toLowerCase().indexOf(q)>=0 || l.state.toLowerCase().indexOf(q)>=0;});
+      la=la.slice(0,120);
+      la.forEach(function(l,i){
+        rows+='<li>'+
+          '<span class="r">'+(i+1)+'</span>'+
+          '<span class="dot" style="background:'+zoneColor(l.zone)+'"></span>'+
+          '<div class="nm"><div class="t">'+esc(l.lga)+'</div><div class="s">'+esc(l.state)+' · '+fmt(l.last12_events)+' events</div></div>'+
+          '<div class="v"><div class="f">'+fmt(l.last12_fatalities)+'</div><div class="e">fatalities</div></div>'+
+        '</li>';
+      });
+    }
+    list.innerHTML = rows || '<li><div class="empty small" style="padding:18px">No matches for “'+esc(rankQuery)+'”.</div></li>';
+  }
+
+  function loadingCard(t){return '<div class="card"><div class="empty"><div class="em">⏳</div><div class="small">'+esc(t)+'</div></div></div>';}
+
+  /* ---------- Header / meta ---------- */
+  function applyMeta(){
+    var through = DB.latest && DB.latest.data_through ? DB.latest.data_through : null;
+    var label = through ? ('Data through '+through+' · reported figures') : 'Reported conflict figures';
+    $('data-through').textContent=label;
+    $('src-through').textContent = through ? ('data through '+through) : 'open data';
+  }
+
+  /* ---------- Theme ---------- */
+  function initTheme(){
+    var saved=localStorage.getItem(LS.theme);
+    if(saved) document.documentElement.setAttribute('data-theme',saved);
+    $('themeBtn').onclick=function(){
+      var cur=document.documentElement.getAttribute('data-theme');
+      var mq=window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = cur? cur==='dark' : mq;
+      var next=isDark?'light':'dark';
+      document.documentElement.setAttribute('data-theme',next);
+      localStorage.setItem(LS.theme,next);
+    };
+  }
+
+  /* ---------- Network status ---------- */
+  function netStatus(){
+    var bar=$('netbar');
+    if(navigator.onLine){ bar.classList.remove('show'); }
+    else { bar.textContent='Offline — showing saved data'; bar.classList.add('show'); }
+  }
+
+  /* ---------- Wire up ---------- */
+  function bind(){
+    document.querySelectorAll('nav.tabs button').forEach(function(b){
+      b.addEventListener('click',function(){go(b.dataset.tab);});
+    });
+    document.addEventListener('click',function(e){
+      var t=e.target.closest('#saveArea'); if(!t) return;
+      var s=$('pick-state').value, l=$('pick-lga').value;
+      if(!s){ $('pick-state').focus(); return; }
+      localStorage.setItem(LS.state,s);
+      if(l) localStorage.setItem(LS.lga,l); else localStorage.removeItem(LS.lga);
+      renderArea();
+    });
+    document.querySelectorAll('#alerts-seg button').forEach(function(b){
+      b.addEventListener('click',function(){alertScope=b.dataset.scope; renderAlerts();});
+    });
+    document.querySelectorAll('#rank-seg button').forEach(function(b){
+      b.addEventListener('click',function(){rankMode=b.dataset.mode; renderRank();});
+    });
+    var si=$('rank-search'); var timer=null;
+    si.addEventListener('input',function(){
+      clearTimeout(timer); timer=setTimeout(function(){rankQuery=si.value; renderRank();},120);
+    });
+    window.addEventListener('online',function(){netStatus(); refresh();});
+    window.addEventListener('offline',netStatus);
+  }
+
+  async function loadAll(){
+    var jobs=[
+      loadJSON('latest.json').then(function(d){DB.latest=d;}).catch(function(){}),
+      loadJSON('states.json').then(function(d){DB.states=d;}).catch(function(){}),
+      loadJSON('lga.json').then(function(d){DB.lga=d;}).catch(function(){}),
+      loadJSON('news.json').then(function(d){DB.news=d;}).catch(function(){})
+    ];
+    await Promise.all(jobs);
+    applyMeta();
+    if(!DB.states){
+      $('area-view').innerHTML='<div class="card"><div class="empty"><div class="em">📡</div>'+
+        '<div class="small">Could not load data and nothing is cached yet. Connect to the internet once to download the latest figures for offline use.</div></div></div>';
+    }
+    renderActive();
+  }
+  function refresh(){
+    ['latest.json','states.json','lga.json','news.json'].forEach(function(n){
+      loadJSON(n).then(function(d){ onFreshData(n,d); }).catch(function(){});
+    });
+    if(navigator.serviceWorker && navigator.serviceWorker.controller){
+      navigator.serviceWorker.controller.postMessage({type:'refresh-data'});
+    }
+  }
+
+  function init(){
+    initTheme(); bind(); netStatus();
+    loadAll();
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',function(){
+        navigator.serviceWorker.register('./sw.js').catch(function(){});
+      });
+      navigator.serviceWorker.addEventListener('message',function(e){
+        if(e.data&&e.data.type==='data-refreshed') refresh();
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded',init);
+})();
+</script>

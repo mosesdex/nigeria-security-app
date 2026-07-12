@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nigeria Security Alerts">
+  <rect width="512" height="512" rx="96" fill="#0d0d0d"/>
+  <path d="M256 74l150 54v128c0 108-70 178-150 208-80-30-150-100-150-208V128z" fill="#1a1a19" stroke="#d03b3b" stroke-width="18"/>
+  <rect x="238" y="168" width="36" height="132" rx="18" fill="#fab219"/>
+  <circle cx="256" cy="352" r="22" fill="#fab219"/>
+</svg>

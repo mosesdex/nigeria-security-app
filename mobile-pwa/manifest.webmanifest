@@ -1,0 +1,22 @@
+{
+  "name": "Nigeria Security Alerts",
+  "short_name": "NG Alerts",
+  "description": "Offline-first security information for Nigerian states and LGAs. Reported conflict figures plus an unverified news-signal layer. An information tool, not an emergency service.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d0d",
+  "theme_color": "#0d0d0d",
+  "categories": ["news", "utilities", "safety"],
+  "lang": "en-NG",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ]
+}
